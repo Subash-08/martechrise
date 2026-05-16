@@ -1,14 +1,17 @@
 import type { Metadata } from 'next';
-import { Inter, Outfit } from 'next/font/google';
+import { Inter, Instrument_Serif, Caveat } from 'next/font/google';
+import { GeistSans } from 'geist/font/sans';
 import './globals.css';
 import Navbar from '@/components/layout/Navbar';
+import Footer from '@/components/layout/Footer';
 import NextTopLoader from 'nextjs-toploader';
 import AuthProvider from '@/components/providers/AuthProvider';
 import { siteConfig } from '@/config/site';
 
 // Fonts
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
-const outfit = Outfit({ subsets: ['latin'], variable: '--font-outfit' });
+const instrumentSerif = Instrument_Serif({ weight: '400', subsets: ['latin'], variable: '--font-instrument-serif', style: ['italic', 'normal'] });
+const caveat = Caveat({ subsets: ['latin'], variable: '--font-caveat', weight: ['400', '700'] });
 
 export const metadata: Metadata = {
     title: {
@@ -27,18 +30,14 @@ export default function RootLayout({
     children: React.ReactNode;
 }) {
     return (
-        <html lang="en" className={`${inter.variable} ${outfit.variable} scroll-smooth`}>
-            <body className="font-sans antialiased text-gray-900 bg-white">
+        <html lang="en" className={`${inter.variable} ${instrumentSerif.variable} ${GeistSans.variable} ${caveat.variable} scroll-smooth`}>
+            <body>
                 <AuthProvider>
-                    <NextTopLoader color="#2563eb" showSpinner={false} />
+                    <NextTopLoader color="#7c3aed" showSpinner={false} />
                     <Navbar />
                     {children}
                 </AuthProvider>
-                <footer className="py-8 bg-gray-50 border-t border-gray-200 mt-20">
-                    <div className="max-w-7xl mx-auto px-6 text-center text-sm text-gray-500">
-                        © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
-                    </div>
-                </footer>
+                <Footer />
             </body>
         </html>
     );

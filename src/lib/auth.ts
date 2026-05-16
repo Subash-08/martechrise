@@ -1,11 +1,9 @@
-import { NextAuthOptions } from "next-auth";
+import NextAuth from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
-import dbConnect from "@/lib/db";
-import User from "@/models/User";
 import bcrypt from "bcryptjs";
 import { env } from "@/config/env";
 
-export const authOptions: NextAuthOptions = {
+export const { auth, handlers, signIn, signOut } = NextAuth({
     providers: [
         CredentialsProvider({
             name: "Credentials",
@@ -18,16 +16,19 @@ export const authOptions: NextAuthOptions = {
                     throw new Error("Invalid credentials");
                 }
 
+                const dbConnect = (await import("@/lib/db")).default;
+                const User = (await import("@/models/User")).default;
+
                 await dbConnect();
 
                 const user = await User.findOne({ email: credentials.email }).select("+password");
 
-                if (!user) {
+                if (!user || !user.password) {
                     throw new Error("Invalid credentials");
                 }
 
                 const isPasswordCorrect = await bcrypt.compare(
-                    credentials.password,
+                    credentials.password as string,
                     user.password
                 );
 
@@ -55,7 +56,7 @@ export const authOptions: NextAuthOptions = {
     callbacks: {
         async jwt({ token, user }) {
             if (user) {
-                token.id = user.id;
+                token.id = user.id as string;
                 token.role = (user as any).role;
             }
             return token;
@@ -69,4 +70,5 @@ export const authOptions: NextAuthOptions = {
         },
     },
     secret: env.NEXTAUTH_SECRET,
-};
+});
+

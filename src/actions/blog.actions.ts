@@ -1,7 +1,6 @@
 'use server';
 
-import { getServerSession } from 'next-auth';
-import { authOptions } from '@/lib/auth';
+import { auth } from '@/lib/auth';
 import { revalidatePath } from 'next/cache';
 import * as blogService from '@/services/blogService';
 import type { CreateBlogInput, UpdateBlogInput } from '@/services/blogService';
@@ -9,7 +8,7 @@ import type { CreateBlogInput, UpdateBlogInput } from '@/services/blogService';
 // ============ AUTHORIZATION ============
 
 async function requireAdmin() {
-  const session = await getServerSession(authOptions);
+  const session = await auth();
   
   if (!session || !['admin', 'editor'].includes(session.user.role)) {
     throw new Error('Unauthorized: Admin or editor role required');

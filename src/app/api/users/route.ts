@@ -1,14 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getUsers, createUser } from "@/services/user.service";
 import { checkRateLimit } from "@/lib/rate-limit";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
+import { auth } from "@/lib/auth";
 import { getErrorMessage } from "@/lib/utils";
 import { APIResponse } from "@/types/api.types";
 
 export async function GET(req: NextRequest) {
     try {
-        const session = await getServerSession(authOptions);
+        const session = await auth();
         if (!session || session.user.role !== 'admin') {
             return NextResponse.json({ success: false, error: "Unauthorized" } as APIResponse, { status: 401 });
         }
@@ -28,7 +27,7 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
     try {
-        const session = await getServerSession(authOptions);
+        const session = await auth();
         if (!session || session.user.role !== 'admin') {
             return NextResponse.json({ success: false, error: "Unauthorized" } as APIResponse, { status: 401 });
         }

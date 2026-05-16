@@ -5,9 +5,9 @@ import dbConnect from '@/lib/dbConnect';
 import Category from '@/models/Category';
 
 export const metadata = generateSEO({
-    title: 'Works',
-    description: 'Explore my portfolio of web development projects, SaaS applications, and digital products.',
-    keywords: ['portfolio', 'projects', 'case studies', 'web development'],
+    title: 'Case Studies',
+    description: 'Analytics tracking projects and case studies — server-side tracking, GA4 implementation, and data pipeline work delivered for enterprise clients.',
+    keywords: ['analytics case studies', 'tracking implementation', 'GA4', 'server-side tracking', 'MarTechRise'],
 });
 
 export const revalidate = 3600; // 1 hour
@@ -39,9 +39,9 @@ export default async function WorksPage() {
         <main className="pt-32 pb-20">
             <Container>
                 <div className="max-w-3xl mb-16">
-                    <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">Selected Works</h1>
+                    <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">Case Studies</h1>
                     <p className="text-xl text-gray-600 leading-relaxed">
-                        A curated list of projects I've worked on, ranging from complex SaaS dashboards to high-performance marketing websites.
+                        A curated selection of analytics and tracking projects delivered for enterprise clients — from server-side tracking architecture to GA4 implementation and attribution reporting.
                     </p>
                 </div>
 

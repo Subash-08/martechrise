@@ -3,9 +3,9 @@
 import { getCategories, createCategory, updateCategory, deleteCategory, getCategoryById } from '@/services/category.service';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
-import { getServerSession } from 'next-auth';
-import { authOptions } from '@/lib/auth';
+import { auth } from '@/lib/auth';
 import { CategoryCreateSchema, CategoryUpdateSchema } from '@/validations/category.schema';
+
 
 export async function fetchCategories() {
     return await getCategories();
@@ -16,7 +16,7 @@ export async function fetchCategoryById(id: string) {
 }
 
 export async function addCategory(prevState: any, formData: FormData) {
-    const session = await getServerSession(authOptions);
+    const session = await auth();
     if (!session || !['admin', 'editor'].includes(session.user.role)) {
         return { message: 'Unauthorized: Admin or editor role required' };
     }
@@ -53,7 +53,7 @@ export async function addCategory(prevState: any, formData: FormData) {
 }
 
 export async function editCategory(id: string, prevState: any, formData: FormData) {
-    const session = await getServerSession(authOptions);
+    const session = await auth();
     if (!session || !['admin', 'editor'].includes(session.user.role)) {
         return { message: 'Unauthorized: Admin or editor role required' };
     }
@@ -90,7 +90,7 @@ export async function editCategory(id: string, prevState: any, formData: FormDat
 }
 
 export async function removeCategory(id: string) {
-    const session = await getServerSession(authOptions);
+    const session = await auth();
     if (!session || session.user.role !== 'admin') {
         throw new Error('Unauthorized: Admin role required for deletion');
     }

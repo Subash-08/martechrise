@@ -2,9 +2,10 @@ import { MetadataRoute } from 'next';
 import { getProjects } from '@/services/project.service';
 import { getAllBlogSlugs } from '@/services/blogService';
 import { env } from '@/config/env';
+import { siteConfig } from '@/config/site';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = env.NEXT_PUBLIC_APP_URL || 'https://yourdomain.com';
+  const baseUrl = env.NEXT_PUBLIC_APP_URL || siteConfig.url;
 
   const projectsResponse = await getProjects({ status: 'published', limit: 1000 });
   const projects = projectsResponse.data;

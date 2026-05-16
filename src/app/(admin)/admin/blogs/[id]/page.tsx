@@ -1,6 +1,5 @@
 import { Suspense } from 'react';
-import { getServerSession } from 'next-auth';
-import { authOptions } from '@/lib/auth';
+import { auth } from '@/lib/auth';
 import { redirect, notFound } from 'next/navigation';
 import { getBlogById } from '@/services/blogService';
 import { getAllBlogCategories } from '@/services/blogCategoryService';
@@ -15,7 +14,7 @@ interface PageProps {
 }
 
 export default async function EditBlogPage({ params }: PageProps) {
-  const session = await getServerSession(authOptions);
+  const session = await auth();
 
   if (!session || !['admin', 'editor'].includes(session.user.role)) {
     redirect('/login');

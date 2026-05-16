@@ -1,12 +1,11 @@
 'use server';
 
-import { getServerSession } from 'next-auth';
-import { authOptions } from '@/lib/auth';
+import { auth } from '@/lib/auth';
 import { revalidatePath } from 'next/cache';
 import * as categoryService from '@/services/blogCategoryService';
 
 async function requireAdmin() {
-  const session = await getServerSession(authOptions);
+  const session = await auth();
 
   if (!session || session.user.role !== 'admin') {
     throw new Error('Unauthorized: Admin role required');

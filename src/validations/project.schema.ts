@@ -21,9 +21,11 @@ export const ProjectCreateSchema = z.object({
 
     overview: z.string().optional(),
     problemStatement: z.string().optional(),
-    objectives: z.array(z.string()).optional(),
+    objectives: z.string().optional(),
+    goals: z.string().optional(),
+    targetAudience: z.string().optional(),
     challenges: z.array(z.string()).optional(),
-    solutions: z.array(z.string()).optional(),
+    solution: z.array(z.string()).optional(),
 
     techStack: z.array(TechStackSchema).optional(),
     processSteps: z.array(ProcessStepSchema).optional(),

@@ -4,7 +4,7 @@ const path = require('path');
 const dotenv = require('dotenv');
 
 // Load environment variables
-const envPath = path.resolve(__dirname, '../.env.local');
+const envPath = path.resolve(__dirname, '../.env');
 dotenv.config({ path: envPath });
 
 console.log("Loading env from:", envPath);
@@ -27,8 +27,8 @@ async function createAdmin() {
     const MONGODB_URI = process.env.MONGODB_URI;
 
     if (!MONGODB_URI) {
-        console.error("❌ MONGODB_URI is not defined in .env.local");
-        console.log("Please ensure .env.local exists and contains MONGODB_URI");
+        console.error("❌ MONGODB_URI is not defined in .env");
+        console.log("Please ensure .env exists and contains MONGODB_URI");
         process.exit(1);
     }
 

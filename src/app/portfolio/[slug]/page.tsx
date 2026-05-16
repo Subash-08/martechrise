@@ -3,6 +3,9 @@ import { fetchProjectBySlug } from '@/actions/project.actions';
 import ResponsiveImage from '@/components/shared/ResponsiveImage';
 import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
+import { siteConfig } from '@/config/site';
+import ProjectStructuredData from '@/components/seo/ProjectStructuredData';
+import { BreadcrumbStructuredData } from '@/components/seo/StructuredData';
 
 interface Props {
     params: { slug: string };
@@ -12,11 +15,29 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     const { slug } = await params;
     const project = await fetchProjectBySlug(slug);
 
+    const title = project.seoTitle || project.title;
+    const description = project.seoDescription || project.shortSummary;
+    const image = project.ogImage?.url || project.thumbnail?.url || siteConfig.seo.defaultImage;
+    const url = `${siteConfig.url}/portfolio/${slug}`;
+
     return {
-        title: project.seoTitle || project.title,
-        description: project.seoDescription || project.shortSummary,
+        title,
+        description,
+        alternates: { canonical: url },
         openGraph: {
-            images: project.ogImage?.url ? [project.ogImage.url] : [],
+            title: `${title} | ${siteConfig.name}`,
+            description,
+            url,
+            siteName: siteConfig.name,
+            images: [{ url: image, width: 1200, height: 630, alt: title }],
+            type: 'website',
+        },
+        twitter: {
+            card: 'summary_large_image',
+            title: `${title} | ${siteConfig.name}`,
+            description,
+            creator: siteConfig.seo.twitterHandle,
+            images: [image],
         },
     };
 }
@@ -31,6 +52,12 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
 
     return (
         <article className="min-h-screen bg-white">
+            <ProjectStructuredData project={project} />
+            <BreadcrumbStructuredData items={[
+                { name: 'Home', item: '/' },
+                { name: 'Works', item: '/works' },
+                { name: project.title, item: `/portfolio/${project.slug}` },
+            ]} />
             {/* Hero Section */}
             <div className="w-full h-[60vh] relative">
                 <ResponsiveImage

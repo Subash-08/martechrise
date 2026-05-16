@@ -1,11 +1,12 @@
 import type { IBlog } from '@/types/blog';
+import { siteConfig } from '@/config/site';
 
 interface Props {
   blog: IBlog;
 }
 
 export default function BlogStructuredData({ blog }: Props) {
-  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
+  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || siteConfig.url;
 
   const articleSchema = {
     '@context': 'https://schema.org',
@@ -18,8 +19,8 @@ export default function BlogStructuredData({ blog }: Props) {
     author: { '@type': 'Person', name: blog.author },
     publisher: {
       '@type': 'Organization',
-      name: 'Your Portfolio',
-      logo: { '@type': 'ImageObject', url: `${baseUrl}/logo.png` },
+      name: siteConfig.organization.name,
+      logo: { '@type': 'ImageObject', url: `${siteConfig.url}${siteConfig.organization.logo}` },
     },
     description: blog.seo?.metaDescription,
     mainEntityOfPage: { '@type': 'WebPage', '@id': `${baseUrl}/blog/${blog.slug}` },

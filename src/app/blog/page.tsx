@@ -30,7 +30,7 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
 
   return generateSEO({
     title: 'Blog',
-    description: 'Read our latest articles on web development, SEO, design, and technology',
+    description: 'Analytics insights, tracking implementation guides, and MarTech best practices from the MarTechRise team.',
     url: '/blog',
   });
 }
@@ -53,7 +53,7 @@ export default async function BlogPage({ searchParams }: PageProps) {
         <div className="max-w-5xl mx-auto px-4 text-center">
           <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">Blog</h1>
           <p className="text-lg text-gray-500 max-w-2xl mx-auto">
-            Insights, tutorials, and best practices for modern web development
+            Analytics insights, tracking guides, and MarTech best practices from the MarTechRise team.
           </p>
         </div>
       </section>

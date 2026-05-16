@@ -43,4 +43,9 @@ UserSchema.methods.comparePassword = async function (password: string) {
     return await bcrypt.compare(password, this.password);
 };
 
-export default mongoose.models.User || mongoose.model<IUser>("User", UserSchema);
+// Use a lazy getter to avoid "mongoose.models is undefined" in Edge/SSR
+// contexts where mongoose hasn't been initialized yet.
+const User = (mongoose.models?.User as mongoose.Model<IUser>) ||
+    mongoose.model<IUser>("User", UserSchema);
+
+export default User;

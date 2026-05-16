@@ -1,6 +1,5 @@
 import { Suspense } from 'react';
-import { getServerSession } from 'next-auth';
-import { authOptions } from '@/lib/auth';
+import { auth } from '@/lib/auth';
 import { redirect } from 'next/navigation';
 import { getBlogs } from '@/services/blogService';
 import AIReviewCard from '@/components/admin/blog/AIReviewCard';
@@ -10,7 +9,7 @@ export const metadata = {
 };
 
 export default async function AIReviewQueuePage() {
-  const session = await getServerSession(authOptions);
+  const session = await auth();
 
   if (!session || !['admin', 'editor'].includes(session.user.role)) {
     redirect('/login');

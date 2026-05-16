@@ -1,20 +1,37 @@
 import React from 'react';
 import { IProject } from '@/models/Project';
+import { siteConfig } from '@/config/site';
 
-const defaultUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://yourdomain.com';
+const defaultUrl = process.env.NEXT_PUBLIC_APP_URL || siteConfig.url;
 
 export function OrganizationStructuredData() {
+  const socialLinks = [
+    siteConfig.social.twitter ? `https://twitter.com/${siteConfig.social.twitter.replace('@', '')}` : '',
+    siteConfig.social.linkedin,
+    siteConfig.social.github,
+    siteConfig.social.facebook,
+    siteConfig.social.instagram,
+    siteConfig.social.youtube,
+  ].filter(Boolean);
+
   const data = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: 'Your Portfolio Name',
-    url: defaultUrl,
-    logo: `${defaultUrl}/logo.png`,
-    sameAs: [
-      'https://twitter.com/yourtwitterhandle',
-      'https://linkedin.com/in/yourlinkedin',
-      'https://github.com/yourgithub'
-    ],
+    name: siteConfig.organization.name,
+    legalName: siteConfig.organization.legalName,
+    url: siteConfig.url,
+    logo: `${siteConfig.url}${siteConfig.organization.logo}`,
+    email: siteConfig.email,
+    telephone: siteConfig.phone,
+    foundingDate: siteConfig.organization.foundingDate,
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: siteConfig.organization.address.addressLocality,
+      addressRegion: siteConfig.organization.address.addressRegion,
+      addressCountry: siteConfig.organization.address.addressCountry,
+    },
+    description: siteConfig.organization.description,
+    sameAs: socialLinks,
   };
 
   return (
@@ -34,7 +51,7 @@ export function ProjectStructuredData({ project }: { project: IProject }) {
     image: project.thumbnail?.url || `${defaultUrl}/og-default.png`,
     author: {
       '@type': 'Organization',
-      name: project.clientCompany || project.clientName || 'Your Portfolio Name'
+      name: project.clientCompany || project.clientName || siteConfig.organization.name
     },
     datePublished: project.publishDate || project.createdAt,
     dateModified: project.updatedAt,

@@ -4,8 +4,7 @@ import Project from '@/models/Project';
 import '@/models/Category'; // Ensure Category model is registered
 import dbConnect from '@/lib/dbConnect';
 import { revalidatePath } from 'next/cache';
-import { getServerSession } from 'next-auth';
-import { authOptions } from '@/lib/auth';
+import { auth } from '@/lib/auth';
 import { ProjectCreateSchema, ProjectUpdateSchema } from '@/validations/project.schema';
 
 export async function fetchProjects() {
@@ -28,7 +27,7 @@ export async function fetchProjectBySlug(slug: string) {
 }
 
 export async function addProject(data: unknown) {
-    const session = await getServerSession(authOptions);
+    const session = await auth();
     if (!session || !['admin', 'editor'].includes(session.user.role)) {
         throw new Error('Unauthorized: Admin or editor role required');
     }
@@ -53,7 +52,7 @@ export async function addProject(data: unknown) {
 }
 
 export async function editProject(id: string, data: unknown) {
-    const session = await getServerSession(authOptions);
+    const session = await auth();
     if (!session || !['admin', 'editor'].includes(session.user.role)) {
         throw new Error('Unauthorized: Admin or editor role required');
     }
@@ -81,7 +80,7 @@ export async function editProject(id: string, data: unknown) {
 }
 
 export async function deleteProject(id: string) {
-    const session = await getServerSession(authOptions);
+    const session = await auth();
     if (!session || session.user.role !== 'admin') {
         throw new Error('Unauthorized: Admin role required for deletion');
     }

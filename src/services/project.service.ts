@@ -45,14 +45,14 @@ export async function getProjects(params: PaginationParams = {}): Promise<Pagina
 
 export async function getFeaturedProjects(limit = 6) {
     await dbConnect();
-    
+
     const projects = await Project.find({ status: 'published', showInPortfolio: true, featured: true })
         .sort({ displayOrder: 1, createdAt: -1 })
         .limit(limit)
-        .select('title slug shortSummary thumbnail categoryId')
+        .select('title slug shortSummary description clientName coverImage thumbnail categoryId metrics testimonial')
         .populate('categoryId', 'name slug')
         .lean();
-        
+
     return JSON.parse(JSON.stringify(projects));
 }
 

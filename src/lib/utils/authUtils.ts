@@ -1,9 +1,8 @@
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
+import { auth } from "@/lib/auth";
 import { redirect } from "next/navigation";
 
 export async function getSession() {
-    return await getServerSession(authOptions);
+    return await auth();
 }
 
 export async function getCurrentUser() {

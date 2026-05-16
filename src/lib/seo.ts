@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
+import { siteConfig } from '@/config/site';
 
-const defaultUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://yourdomain.com';
+const defaultUrl = process.env.NEXT_PUBLIC_APP_URL || siteConfig.url;
 
 interface SEOProps {
   title: string;
@@ -23,7 +24,7 @@ export function generateSEO({
   publishedTime,
   modifiedTime,
 }: SEOProps): Metadata {
-  const siteName = 'Your Portfolio Name';
+  const siteName = siteConfig.name;
   const fullTitle = `${title} | ${siteName}`;
 
   return {
@@ -54,7 +55,7 @@ export function generateSEO({
       card: 'summary_large_image',
       title: fullTitle,
       description,
-      creator: '@yourtwitterhandle',
+      creator: siteConfig.seo.twitterHandle,
       images: [image.startsWith('http') ? image : `${defaultUrl}${image}`],
     },
     robots: {

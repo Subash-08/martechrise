@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { uploadToCloudinary } from "@/services/upload.service";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
+import { auth } from "@/lib/auth";
 import { sanitizeFileName } from "@/lib/sanitize";
 import { checkRateLimit } from "@/lib/rate-limit";
 
@@ -11,7 +10,7 @@ const ALLOWED_FILE_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"
 export async function POST(req: NextRequest) {
     try {
         // 1. Session check - require admin or editor role
-        const session = await getServerSession(authOptions);
+        const session = await auth();
         if (!session || !['admin', 'editor'].includes(session.user.role)) {
             return NextResponse.json({ success: false, error: "Unauthorized: Admin or editor role required" }, { status: 401 });
         }

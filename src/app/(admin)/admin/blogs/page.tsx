@@ -1,6 +1,5 @@
 import { Suspense } from 'react';
-import { getServerSession } from 'next-auth';
-import { authOptions } from '@/lib/auth';
+import { auth } from '@/lib/auth';
 import { redirect } from 'next/navigation';
 import { getBlogs } from '@/services/blogService';
 import Blog from '@/models/Blog';
@@ -38,7 +37,7 @@ async function getBlogStats() {
 }
 
 export default async function AdminBlogsPage({ searchParams }: PageProps) {
-  const session = await getServerSession(authOptions);
+  const session = await auth();
   
   if (!session || !['admin', 'editor'].includes(session.user.role)) {
     redirect('/login');
