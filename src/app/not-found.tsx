@@ -16,10 +16,10 @@ export default function NotFound() {
           Return Home
         </Link>
         <Link 
-          href="/works"
+          href="/case-studies"
           className="px-6 py-3 bg-gray-100 text-gray-900 rounded-md hover:bg-gray-200 transition-colors"
         >
-          View Our Works
+          View Case Studies
         </Link>
       </div>
     </div>

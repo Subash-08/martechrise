@@ -33,7 +33,7 @@ export default function ProjectStructuredData({
     '@type': 'CreativeWork',
     name: project.title,
     description: project.description || project.shortSummary,
-    url: `${baseUrl}/works/${project.slug}`,
+    url: `${baseUrl}/case-studies/${project.slug}`,
     image: project.coverImage?.url,
     dateCreated: project.createdAt ? new Date(project.createdAt).toISOString() : undefined,
     datePublished: project.publishedAt ? new Date(project.publishedAt).toISOString() : undefined,
@@ -86,7 +86,7 @@ export default function ProjectStructuredData({
         item: {
           '@type': 'CreativeWork',
           name: project.title,
-          url: `${baseUrl}/works/${project.slug}`,
+          url: `${baseUrl}/case-studies/${project.slug}`,
           image: project.coverImage?.url,
         },
       },

@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         openGraph: {
             title: project.seoTitle || project.title,
             description: project.seoDescription || project.description || project.shortSummary,
-            url: `/works/${project.slug}`,
+            url: `/case-studies/${project.slug}`,
             siteName: siteConfig.name,
             images: [
                 {
@@ -68,7 +68,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         },
         
         alternates: {
-            canonical: project.canonicalUrl || `/works/${project.slug}`,
+            canonical: project.canonicalUrl || `/case-studies/${project.slug}`,
         },
         
         robots: {
@@ -257,7 +257,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                             <p className="text-gray-500 mt-2">More projects you might find interesting</p>
                         </div>
 
-                        <Link href="/works" className="group flex items-center text-gray-900 font-bold hover:text-blue-600 transition-colors">
+                        <Link href="/case-studies" className="group flex items-center text-gray-900 font-bold hover:text-blue-600 transition-colors">
                             View All <ArrowLeft size={18} className="ml-2 rotate-180 group-hover:translate-x-1 transition-transform" />
                         </Link>
                     </div>

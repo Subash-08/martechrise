@@ -9,7 +9,7 @@ interface WorkCardProps {
 
 export default function WorkCard({ project }: WorkCardProps) {
     return (
-        <Link href={`/works/${project.slug}`} className="group block h-full w-full">
+        <Link href={`/case-studies/${project.slug}`} className="group block h-full w-full">
             <div className="relative overflow-hidden rounded-xl bg-gray-100 aspect-[7/5] sm:aspect-[7/5] md:aspect-[7/5] shadow-sm transition-shadow hover:shadow-md w-full">
                 <ResponsiveImage
                     src={project.thumbnail?.url}

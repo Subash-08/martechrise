@@ -42,7 +42,7 @@ export async function addProject(data: unknown) {
         });
         revalidatePath('/admin/projects');
         revalidatePath('/portfolio');
-        revalidatePath('/works');
+        revalidatePath('/case-studies');
     } catch (error: any) {
         if (error.code === 11000) {
             throw new Error('Project with this slug already exists.');
@@ -69,7 +69,7 @@ export async function editProject(id: string, data: unknown) {
         revalidatePath('/portfolio');
         if (validatedData.slug) {
             revalidatePath(`/portfolio/${validatedData.slug}`);
-            revalidatePath(`/works/${validatedData.slug}`);
+            revalidatePath(`/case-studies/${validatedData.slug}`);
         }
     } catch (error: any) {
         if (error.code === 11000) {
@@ -91,6 +91,6 @@ export async function deleteProject(id: string) {
         revalidatePath('/admin/projects');
         revalidatePath('/portfolio');
         revalidatePath(`/portfolio/${project.slug}`);
-        revalidatePath(`/works/${project.slug}`);
+        revalidatePath(`/case-studies/${project.slug}`);
     }
 }

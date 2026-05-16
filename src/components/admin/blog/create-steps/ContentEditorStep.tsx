@@ -69,11 +69,10 @@ export default function ContentEditorStep({
       <div className="flex border border-gray-200 rounded-xl overflow-hidden bg-gray-50">
         <button
           onClick={() => setActiveTab('content')}
-          className={`flex-1 flex items-center justify-center gap-2 py-2.5 text-sm font-medium transition-colors ${
-            activeTab === 'content'
+          className={`flex-1 flex items-center justify-center gap-2 py-2.5 text-sm font-medium transition-colors ${activeTab === 'content'
               ? 'bg-white text-blue-600 border-b-2 border-blue-600 shadow-sm'
               : 'text-gray-500 hover:text-gray-800'
-          }`}
+            }`}
         >
           <LayoutList size={15} />
           Content Blocks
@@ -85,11 +84,10 @@ export default function ContentEditorStep({
         </button>
         <button
           onClick={() => setActiveTab('links')}
-          className={`flex-1 flex items-center justify-center gap-2 py-2.5 text-sm font-medium transition-colors ${
-            activeTab === 'links'
+          className={`flex-1 flex items-center justify-center gap-2 py-2.5 text-sm font-medium transition-colors ${activeTab === 'links'
               ? 'bg-white text-blue-600 border-b-2 border-blue-600 shadow-sm'
               : 'text-gray-500 hover:text-gray-800'
-          }`}
+            }`}
         >
           <Link size={15} />
           Link Manager

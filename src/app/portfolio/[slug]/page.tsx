@@ -55,7 +55,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             <ProjectStructuredData project={project} />
             <BreadcrumbStructuredData items={[
                 { name: 'Home', item: '/' },
-                { name: 'Works', item: '/works' },
+                { name: 'Case Studies', item: '/case-studies' },
                 { name: project.title, item: `/portfolio/${project.slug}` },
             ]} />
             {/* Hero Section */}

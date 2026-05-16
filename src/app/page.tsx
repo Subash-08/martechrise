@@ -8,6 +8,8 @@ import { IndustryInsightsServer } from '@/components/sections/IndustryInsightsSe
 import { TestimonialsSectionServer } from '@/components/sections/TestimonialsSectionServer';
 import FeaturedCaseStudySection from '@/components/sections/FeaturedCaseStudySection';
 import { IssuesSectionServer } from '@/components/sections/issues/IssuesSection.server';
+import FAQSection from '@/components/sections/FAQSection';
+import CTASection from '@/components/sections/CTASection';
 
 export const revalidate = 3600;
 
@@ -38,6 +40,8 @@ export default async function HomePage() {
             <IndustryInsightsServer />
             <FeaturedCaseStudySection />
             <TestimonialsSectionServer />
+            <FAQSection />
+            <CTASection />
         </main>
     );
 }

@@ -93,8 +93,8 @@ function parseInternalUrl(pathname: string): { targetType: string | null; target
     };
   }
 
-  // /works/slug-here or /projects/slug-here
-  if (pathname.startsWith('/works/') || pathname.startsWith('/projects/')) {
+  // /case-studies/slug-here or /projects/slug-here
+  if (pathname.startsWith('/case-studies/') || pathname.startsWith('/projects/')) {
     return {
       targetType: 'project',
       targetSlug: pathname.replace(/^\/(works|projects)\//, '').split('?')[0],

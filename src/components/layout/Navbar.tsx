@@ -177,7 +177,7 @@ export default function Navbar() {
                 transition={transitions.fast}
                 onMouseEnter={() => setOpen(open)}
                 role="menu"
-                className="absolute top-full left-50 -translate-x-1/2 mt-3 w-[min(95vw,960px)] rounded-3xl bg-background/92 backdrop-blur-[70px] border border-border/60 shadow-card-soft p-5"
+                className="absolute top-full left-50 -translate-x-1/2 mt-3 w-[min(95vw,960px)] rounded-3xl bg-white border border-border/60 shadow-card-soft p-5"
               >
                 {open === 'services' ? (
                   <motion.div

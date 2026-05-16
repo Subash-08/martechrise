@@ -11,7 +11,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const projects = projectsResponse.data;
 
   const projectUrls = projects.map((project) => ({
-    url: `${baseUrl}/works/${project.slug}`,
+    url: `${baseUrl}/case-studies/${project.slug}`,
     lastModified: new Date(project.updatedAt),
     changeFrequency: 'weekly' as const,
     priority: 0.8,
@@ -33,7 +33,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 1.0,
     },
     {
-      url: `${baseUrl}/works`,
+      url: `${baseUrl}/case-studies`,
       lastModified: new Date(),
       changeFrequency: 'daily',
       priority: 0.9,

@@ -19,7 +19,7 @@ export async function GET() {
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>${baseUrl}/works</loc>
+    <loc>${baseUrl}/case-studies</loc>
     <lastmod>${new Date().toISOString()}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -28,7 +28,7 @@ export async function GET() {
     .map(
       (project: any) => `
   <url>
-    <loc>${baseUrl}/works/${project.slug}</loc>
+    <loc>${baseUrl}/case-studies/${project.slug}</loc>
     <lastmod>${(project.updatedAt ? new Date(project.updatedAt) : new Date()).toISOString()}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
