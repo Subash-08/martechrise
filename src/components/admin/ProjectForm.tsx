@@ -8,6 +8,7 @@ import ImageUpload from './ImageUpload';
 import { addProject, editProject } from '@/actions/project.actions';
 import { useRouter } from 'next/navigation';
 import { Loader2, Plus, X, Save, AlertCircle, Calendar, Info, Trash2, Layout, User, Image as ImageIcon, FileText, BarChart, Settings } from 'lucide-react';
+import { SERVICE_OPTIONS } from '@/lib/service-options';
 
 // --- Zod Schemas ---
 // (Reusing existing schemas - keeping them identical for stability)
@@ -101,6 +102,7 @@ const projectSchema = z.object({
     publishDate: z.string().optional(),
     unpublishDate: z.string().optional(),
     relatedProjects: z.array(z.string()).optional(),
+    servicesUsed: z.array(z.string()).optional(),
 
     // SEO
     seoTitle: z.string().optional(),
@@ -209,6 +211,7 @@ export default function ProjectForm({ project, categories }: ProjectFormProps) {
         metrics: project.metrics || [],
         testimonial: project.testimonial || {},
         galleryImages: project.galleryImages || [],
+        servicesUsed: project.servicesUsed || [],
         publishDate: project.publishDate ? new Date(project.publishDate).toISOString().split('T')[0] : '',
         unpublishDate: project.unpublishDate ? new Date(project.unpublishDate).toISOString().split('T')[0] : '',
     } : {
@@ -220,6 +223,7 @@ export default function ProjectForm({ project, categories }: ProjectFormProps) {
         tags: [], videos: [], challenges: [], solution: [], processSteps: [], metrics: [], seoKeywords: [], techStack: [],
         testimonial: {},
         galleryImages: [],
+        servicesUsed: [],
     };
 
     const { register, control, handleSubmit, formState: { errors }, watch, setValue, getValues } = useForm<ProjectFormValues>({
@@ -262,6 +266,7 @@ export default function ProjectForm({ project, categories }: ProjectFormProps) {
                 seoKeywords: data.seoKeywords?.map((k: any) => k.value) || [],
                 publishDate: data.publishDate ? new Date(data.publishDate) : undefined,
                 unpublishDate: data.unpublishDate ? new Date(data.unpublishDate) : undefined,
+                servicesUsed: data.servicesUsed || [],
             };
 
             if (process.env.NODE_ENV === 'development') {
@@ -726,6 +731,47 @@ export default function ProjectForm({ project, categories }: ProjectFormProps) {
                                         <input type="date" {...register('unpublishDate')} className="w-full rounded-lg border-gray-300 shadow-sm p-2.5 text-sm text-gray-600" />
                                     </InputGroup>
                                 </div>
+                            </div>
+                        </Section>
+
+                        {/* Services Used — multi-select */}
+                        <Section title="Services Used">
+                            <div className="space-y-2">
+                                <p className="text-xs text-gray-500 mb-3">Select all services delivered in this case study. Used to display this case study on the relevant service pages.</p>
+                                <Controller
+                                    control={control}
+                                    name="servicesUsed"
+                                    render={({ field }) => (
+                                        <div className="space-y-2">
+                                            {SERVICE_OPTIONS.map((opt) => {
+                                                const checked = (field.value || []).includes(opt.value);
+                                                return (
+                                                    <label
+                                                        key={opt.value}
+                                                        className={`flex items-center gap-3 p-2.5 rounded-lg border cursor-pointer transition-colors ${
+                                                            checked
+                                                                ? 'border-blue-400 bg-blue-50 text-blue-800'
+                                                                : 'border-gray-200 hover:bg-gray-50 text-gray-700'
+                                                        }`}
+                                                    >
+                                                        <input
+                                                            type="checkbox"
+                                                            className="h-4 w-4 text-blue-600 rounded focus:ring-blue-500"
+                                                            checked={checked}
+                                                            onChange={(e) => {
+                                                                const next = e.target.checked
+                                                                    ? [...(field.value || []), opt.value]
+                                                                    : (field.value || []).filter((v: string) => v !== opt.value);
+                                                                field.onChange(next);
+                                                            }}
+                                                        />
+                                                        <span className="text-xs font-medium leading-tight">{opt.label}</span>
+                                                    </label>
+                                                );
+                                            })}
+                                        </div>
+                                    )}
+                                />
                             </div>
                         </Section>
 

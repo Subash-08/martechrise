@@ -61,3 +61,25 @@ export async function createProject(data: unknown) {
     const project = await Project.create(data);
     return JSON.parse(JSON.stringify(project.toObject()));
 }
+
+/**
+ * Returns published case studies that explicitly list `serviceSlug` in their servicesUsed array.
+ * Used by service pages to inject contextually relevant social proof.
+ */
+export async function getProjectsByService(serviceSlug: string, limit = 3) {
+    await dbConnect();
+
+    const projects = await Project.find({
+        status: 'published',
+        showInPortfolio: true,
+        servicesUsed: serviceSlug,
+    })
+        .sort({ displayOrder: 1, createdAt: -1 })
+        .limit(limit)
+        .select('title slug shortSummary clientName coverImage thumbnail metrics testimonial categoryId')
+        .populate('categoryId', 'name slug')
+        .lean();
+
+    return JSON.parse(JSON.stringify(projects));
+}
+

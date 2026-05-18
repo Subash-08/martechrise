@@ -42,7 +42,8 @@ export const ProjectCreateSchema = z.object({
     seoKeywords: z.array(z.string()).max(10).optional(),
     tags: z.array(z.string()).optional(),
 
-    relatedProjects: z.array(ObjectIdSchema).optional()
+    relatedProjects: z.array(ObjectIdSchema).optional(),
+    servicesUsed: z.array(z.string()).optional(),
 });
 
 export const ProjectUpdateSchema = ProjectCreateSchema.partial();

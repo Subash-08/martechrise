@@ -70,5 +70,6 @@ export const { auth, handlers, signIn, signOut } = NextAuth({
         },
     },
     secret: env.NEXTAUTH_SECRET,
+    trustHost: true,
 });
 

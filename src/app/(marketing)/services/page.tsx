@@ -4,6 +4,7 @@ import { siteConfig } from '@/config/site'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { cn } from '@/lib/cn'
+import CTASection from '@/components/sections/CTASection'
 
 export const metadata = generateSEO({
   title: servicesConfig.hubPage.meta.title,
@@ -62,43 +63,7 @@ export default function ServicesPage() {
       </section>
 
       {/* CTA Section */}
-      <section className="bg-gray-950 py-16 md:py-24">
-        <div className="container mx-auto px-4">
-          <div className="mx-auto max-w-3xl text-center">
-            <h2 className="mb-6 text-3xl font-bold tracking-tight text-white md:text-4xl">
-              Not Sure Where to Start?
-            </h2>
-            <p className="mb-10 text-lg leading-relaxed text-gray-300 md:text-xl">
-              Book a free analytics audit and we will identify exactly what is
-              broken, what is missing, and where to start.
-            </p>
-            <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <Link
-                href="/analytics-audit"
-                className={cn(
-                  'inline-flex items-center justify-center',
-                  'rounded-lg bg-white px-8 py-4 text-base font-semibold text-gray-900',
-                  'transition-all hover:bg-gray-100 hover:shadow-lg',
-                  'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white'
-                )}
-              >
-                Book Free Analytics Audit
-              </Link>
-              <Link
-                href="/case-studies"
-                className={cn(
-                  'inline-flex items-center justify-center',
-                  'rounded-lg border-2 border-white bg-transparent px-8 py-4 text-base font-semibold text-white',
-                  'transition-all hover:bg-white/10',
-                  'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white'
-                )}
-              >
-                View Case Studies
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <CTASection />
 
       {/* Organization Schema */}
       <script

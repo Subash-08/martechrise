@@ -30,7 +30,7 @@ export default function RootLayout({
     children: React.ReactNode;
 }) {
     return (
-        <html lang="en" className={`${inter.variable} ${instrumentSerif.variable} ${GeistSans.variable} ${caveat.variable} scroll-smooth`}>
+        <html lang="en" data-scroll-behavior="smooth" className={`${inter.variable} ${instrumentSerif.variable} ${GeistSans.variable} ${caveat.variable} scroll-smooth`}>
             <body>
                 <AuthProvider>
                     <NextTopLoader color="#7c3aed" showSpinner={false} />

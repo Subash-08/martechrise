@@ -40,6 +40,7 @@ export type ServiceData = {
     heading: string
     faqs: Array<{ question: string; answer: string }>
   }
+  whyChooseUs: { badge: string; heading: string; subheading: string; reasons: Array<{ icon: string; title: string; description: string }> };
   cta: {
     heading: string
     subheading: string
@@ -73,22 +74,22 @@ export const servicesData: Record<string, ServiceData> = {
       heading: 'What Goes Wrong Without a Tracking Architecture',
       problems: [
         {
-          icon: '⚠️',
+          icon: 'TriangleAlert',
           title: 'No measurement plan',
           description: 'Teams implement tracking without defining what they actually need to measure or why.',
         },
         {
-          icon: '🔀',
+          icon: 'GitMerge',
           title: 'Inconsistent data layer',
           description: 'Different teams push different data structures, causing downstream data quality failures.',
         },
         {
-          icon: '📉',
+          icon: 'TrendingDown',
           title: 'Tracking that cannot scale',
           description: 'Quick implementations break when products, platforms, or teams grow.',
         },
         {
-          icon: '🔁',
+          icon: 'RefreshCw',
           title: 'Constant rework',
           description: 'Without a blueprint, every new tracking request requires rebuilding existing work.',
         },
@@ -139,6 +140,44 @@ export const servicesData: Record<string, ServiceData> = {
         { question: 'Can you work with our development team directly?', answer: 'Yes. We provide a full developer handoff package and can work directly with your engineering team to review the data layer implementation and answer technical questions during the build phase.' },
       ],
     },
+
+        whyChooseUs: {
+          "badge": "WHY CHOOSE US",
+          "heading": "Built for Scale, Not Just Implementation",
+          "subheading": "We design architectures that support your long-term data strategy, ensuring every tag and pixel serves a clear business purpose.",
+          "reasons": [
+                {
+                      "icon": "Network",
+                      "title": "Holistic Blueprint",
+                      "description": "We map your entire ecosystem before writing a single line of code."
+                },
+                {
+                      "icon": "Settings",
+                      "title": "Strategy + Execution",
+                      "description": "Our designs are built to be implementable, not just theoretical."
+                },
+                {
+                      "icon": "Sliders",
+                      "title": "Data Governance",
+                      "description": "Strict naming conventions and taxonomies to keep data clean."
+                },
+                {
+                      "icon": "Puzzle",
+                      "title": "Scalable Frameworks",
+                      "description": "Architectures that grow seamlessly as you add new platforms."
+                },
+                {
+                      "icon": "MessageSquare",
+                      "title": "Clear Documentation",
+                      "description": "Comprehensive Solution Design Documents your team can actually understand."
+                },
+                {
+                      "icon": "Trophy",
+                      "title": "Proven Methodology",
+                      "description": "Tested enterprise-grade frameworks that eliminate rework."
+                }
+          ]
+    },
     cta: {
       heading: 'Start With the Right Foundation',
       subheading: 'Get a free review of your current tracking setup and find out what needs to be fixed before implementation begins.',
@@ -170,22 +209,22 @@ export const servicesData: Record<string, ServiceData> = {
       heading: 'Signs Your Analytics Implementation Is Broken',
       problems: [
         {
-          icon: '📊',
+          icon: 'BarChart2',
           title: 'Data you cannot trust',
           description: 'Numbers differ across GA4, your CRM, and Ads Manager. Nobody knows which is correct.',
         },
         {
-          icon: '🔧',
+          icon: 'Wrench',
           title: 'Incorrect event setup',
           description: 'Events fire on the wrong triggers, with missing parameters, or not at all.',
         },
         {
-          icon: '📱',
+          icon: 'Smartphone',
           title: 'No mobile tracking',
           description: 'Web and app data are siloed. You have no unified view of the customer journey.',
         },
         {
-          icon: '🔌',
+          icon: 'Plug',
           title: 'Disconnected integrations',
           description: 'Your analytics platform does not talk to your CRM, ad platforms, or data warehouse.',
         },
@@ -236,6 +275,44 @@ export const servicesData: Record<string, ServiceData> = {
         { question: 'Can you fix an existing broken implementation rather than starting from scratch?', answer: 'Yes, and this is the most common starting point. We audit your current setup, identify what is broken, and remediate issues in order of business impact — without disrupting your existing data history where possible.' },
       ],
     },
+
+        whyChooseUs: {
+          "badge": "WHY CHOOSE US",
+          "heading": "Flawless Execution, Not Just Setup",
+          "subheading": "We implement tracking that you can trust from day one, covering complex integrations across web, mobile, and third-party tools.",
+          "reasons": [
+                {
+                      "icon": "Code2",
+                      "title": "Technical Precision",
+                      "description": "Clean, maintainable tag configurations that do not bloat your site."
+                },
+                {
+                      "icon": "Settings",
+                      "title": "Cross-Platform Mastery",
+                      "description": "Expertise in GA4, Adobe Analytics, and Tealium."
+                },
+                {
+                      "icon": "LineChart",
+                      "title": "Accurate Data Collection",
+                      "description": "Rigorous validation to ensure every event is tracked perfectly."
+                },
+                {
+                      "icon": "Puzzle",
+                      "title": "Seamless Integrations",
+                      "description": "Connecting analytics to CRMs, ad platforms, and warehouses."
+                },
+                {
+                      "icon": "MessageSquare",
+                      "title": "Transparent Process",
+                      "description": "You always know what is being deployed and why."
+                },
+                {
+                      "icon": "Trophy",
+                      "title": "Enterprise Experience",
+                      "description": "We have deployed complex setups for global brands."
+                }
+          ]
+    },
     cta: {
       heading: 'Get Your Analytics Implemented Correctly',
       subheading: 'Start with a free audit of your current analytics setup. We will identify exactly what is broken and what it will take to fix it.',
@@ -267,22 +344,22 @@ export const servicesData: Record<string, ServiceData> = {
       heading: 'What Broken Event Tracking Costs You',
       problems: [
         {
-          icon: '❌',
+          icon: 'XCircle',
           title: 'Missing conversion data',
           description: 'Key conversions are not tracked, so you cannot measure what campaigns actually drive revenue.',
         },
         {
-          icon: '🔢',
+          icon: 'Hash',
           title: 'Duplicate event firing',
           description: 'Events fire multiple times, inflating your conversion numbers and distorting attribution.',
         },
         {
-          icon: '🧩',
+          icon: 'Puzzle',
           title: 'Broken funnel visibility',
           description: 'You can see entry and exit but not the steps in between where users are actually dropping off.',
         },
         {
-          icon: '📲',
+          icon: 'TabletSmartphone',
           title: 'Cross-device blind spots',
           description: 'Mobile and desktop journeys are not stitched together, giving you a fragmented user view.',
         },
@@ -333,6 +410,44 @@ export const servicesData: Record<string, ServiceData> = {
         { question: 'Can you track events on a single-page application (SPA)?', answer: 'Yes. SPAs require specific configuration because traditional page view triggers do not fire on route changes. We configure history change triggers in GTM or use direct SDK methods to track virtual page views and events correctly in React, Vue, Angular, and other SPA frameworks.' },
       ],
     },
+
+        whyChooseUs: {
+          "badge": "WHY CHOOSE US",
+          "heading": "Complete Visibility, Not Just Pageviews",
+          "subheading": "We track the events that actually matter to your bottom line, giving you a full picture of the customer journey.",
+          "reasons": [
+                {
+                      "icon": "Activity",
+                      "title": "Micro & Macro Tracking",
+                      "description": "Capture every meaningful interaction, not just the final sale."
+                },
+                {
+                      "icon": "ArrowRightLeft",
+                      "title": "Cross-Device Stitching",
+                      "description": "Connect user journeys across mobile and desktop."
+                },
+                {
+                      "icon": "Sliders",
+                      "title": "Funnel Optimization",
+                      "description": "Identify exactly where users drop off to improve conversion rates."
+                },
+                {
+                      "icon": "Puzzle",
+                      "title": "Custom Event Schemas",
+                      "description": "Standardized taxonomies built specifically for your business model."
+                },
+                {
+                      "icon": "MessageSquare",
+                      "title": "Clear Attribution",
+                      "description": "Data structured to feed accurately into your attribution models."
+                },
+                {
+                      "icon": "Trophy",
+                      "title": "Actionable Insights",
+                      "description": "We track data that leads to decisions, not vanity metrics."
+                }
+          ]
+    },
     cta: {
       heading: 'Stop Optimising With Incomplete Data',
       subheading: 'Book a free audit and find out which conversions you are missing, which events are firing incorrectly, and what it is costing your campaigns.',
@@ -364,22 +479,22 @@ export const servicesData: Record<string, ServiceData> = {
       heading: 'Why Client-Side Tracking Is No Longer Enough',
       problems: [
         {
-          icon: '🚫',
+          icon: 'Ban',
           title: 'Ad blockers blocking pixels',
           description: 'Over 40% of users run ad blockers that prevent browser-based pixels from firing at all.',
         },
         {
-          icon: '🍪',
+          icon: 'Cookie',
           title: 'Third-party cookies disappearing',
           description: 'Browser restrictions on third-party cookies are eliminating the data your attribution depends on.',
         },
         {
-          icon: '📱',
+          icon: 'Smartphone',
           title: 'iOS 14+ signal loss',
           description: 'Apple\'s App Tracking Transparency framework has reduced Meta and Google ad attribution accuracy significantly.',
         },
         {
-          icon: '⚡',
+          icon: 'Zap',
           title: 'Page speed degradation',
           description: 'Dozens of client-side tags slow your pages down, hurting Core Web Vitals and conversion rates.',
         },
@@ -431,6 +546,44 @@ export const servicesData: Record<string, ServiceData> = {
         { question: 'How long does server-side tracking implementation take?', answer: 'A standard sGTM implementation with Meta CAPI and GA4 takes 3–5 weeks. More complex setups involving multiple ad platforms, custom first-party data pipelines, or enterprise infrastructure take 6–10 weeks.' },
       ],
     },
+
+        whyChooseUs: {
+          "badge": "WHY CHOOSE US",
+          "heading": "Future-Proof Data, Not Just Pixels",
+          "subheading": "We build robust server-side infrastructures that bypass browser restrictions and protect your conversion data.",
+          "reasons": [
+                {
+                      "icon": "Server",
+                      "title": "Data Recovery",
+                      "description": "Reclaim 20-30% of data lost to ad blockers and ITP."
+                },
+                {
+                      "icon": "ShieldCheck",
+                      "title": "Privacy Compliance",
+                      "description": "Full control over what data is sent to third parties."
+                },
+                {
+                      "icon": "Zap",
+                      "title": "Improved Page Speed",
+                      "description": "Offload client-side scripts to the server for faster load times."
+                },
+                {
+                      "icon": "Database",
+                      "title": "First-Party Ownership",
+                      "description": "Take control of your data pipeline and reduce platform reliance."
+                },
+                {
+                      "icon": "MessageSquare",
+                      "title": "CAPI Expertise",
+                      "description": "Deep experience with Meta Conversions API and Google Enhanced Conversions."
+                },
+                {
+                      "icon": "Trophy",
+                      "title": "Advanced Architecture",
+                      "description": "Enterprise-grade sGTM setups built for scale and security."
+                }
+          ]
+    },
     cta: {
       heading: 'Recover the Conversion Data You Are Losing Right Now',
       subheading: 'Book a free audit and we will quantify exactly how much data your current setup is missing — and show you how to get it back.',
@@ -462,22 +615,22 @@ export const servicesData: Record<string, ServiceData> = {
       heading: 'Signs Your Analytics Data Cannot Be Trusted',
       problems: [
         {
-          icon: '🔢',
+          icon: 'Hash',
           title: 'Numbers do not match',
           description: 'GA4, your CRM, and Ads Manager all show different conversion counts for the same period.',
         },
         {
-          icon: '👻',
+          icon: 'Ghost',
           title: 'Tags firing when they should not',
           description: 'Events trigger on wrong pages, wrong actions, or multiple times for a single user action.',
         },
         {
-          icon: '🕳️',
+          icon: 'CircleDashed',
           title: 'Missing data you cannot explain',
           description: 'Certain events, pages, or user segments simply do not appear in your reports.',
         },
         {
-          icon: '🏷️',
+          icon: 'Tag',
           title: 'No systematic testing process',
           description: 'Every code release could break tracking and you would not know until someone notices the numbers look wrong.',
         },
@@ -528,6 +681,44 @@ export const servicesData: Record<string, ServiceData> = {
         { question: 'Can you fix issues you find during QA, or do you only report them?', answer: 'We fix everything we find. Our QA engagement includes full remediation of identified issues, not just a list of problems to hand back to your team.' },
       ],
     },
+
+        whyChooseUs: {
+          "badge": "WHY CHOOSE US",
+          "heading": "Absolute Trust, Not Just Audits",
+          "subheading": "We dig deep to find silent tracking failures and build automated frameworks so you can trust your data again.",
+          "reasons": [
+                {
+                      "icon": "CheckCircle2",
+                      "title": "98%+ Accuracy Target",
+                      "description": "We do not stop until your data matches your source of truth."
+                },
+                {
+                      "icon": "Settings",
+                      "title": "Root Cause Analysis",
+                      "description": "We do not just report errors; we find exactly why they happen."
+                },
+                {
+                      "icon": "LineChart",
+                      "title": "Cross-Platform Checks",
+                      "description": "Validating data consistency between GA4, CRM, and Ad platforms."
+                },
+                {
+                      "icon": "Puzzle",
+                      "title": "Automated Testing",
+                      "description": "Setting up regression tests to catch future tracking breaks."
+                },
+                {
+                      "icon": "MessageSquare",
+                      "title": "Clear Reporting",
+                      "description": "Plain English explanations of what broke and how we fixed it."
+                },
+                {
+                      "icon": "Trophy",
+                      "title": "Proactive QA",
+                      "description": "Catching issues before they impact your marketing spend."
+                }
+          ]
+    },
     cta: {
       heading: 'Make Sure Your Analytics Data Is Actually Correct',
       subheading: 'Book a free audit and find out exactly where your tracking is broken, why your numbers do not match, and how to fix it.',
@@ -559,22 +750,22 @@ export const servicesData: Record<string, ServiceData> = {
       heading: 'What Happens When Reporting Is Done Wrong',
       problems: [
         {
-          icon: '📊',
+          icon: 'BarChart2',
           title: 'Dashboards nobody uses',
           description: 'Reports built for data teams, not decision makers. Too complex, not aligned to what leadership needs.',
         },
         {
-          icon: '🏷️',
+          icon: 'Tag',
           title: 'Wrong attribution model',
           description: 'Last-click attribution gives 100% credit to the final touchpoint, misrepresenting which channels actually drive performance.',
         },
         {
-          icon: '📉',
+          icon: 'TrendingDown',
           title: 'Vanity metrics over business metrics',
           description: 'Reports full of sessions, bounce rates, and impressions — but no connection to revenue or pipeline.',
         },
         {
-          icon: '🔀',
+          icon: 'GitMerge',
           title: 'No channel comparison',
           description: 'You cannot see which marketing channel delivers the best ROI because the data is siloed by platform.',
         },
@@ -624,6 +815,44 @@ export const servicesData: Record<string, ServiceData> = {
         { question: 'Can you build dashboards that pull from multiple platforms?', answer: 'Yes. Looker Studio can connect to GA4, Google Ads, Meta Ads Manager, Search Console, BigQuery, Google Sheets, and many CRM platforms simultaneously. We build unified dashboards that give you a single view of performance across all channels.' },
         { question: 'How long does it take to build a custom dashboard?', answer: 'A standard Looker Studio dashboard connecting 2–3 data sources takes 1–2 weeks. More complex dashboards pulling from BigQuery, CRM, and multiple ad platforms with custom metrics take 3–5 weeks depending on data availability and stakeholder requirements.' },
       ],
+    },
+
+        whyChooseUs: {
+          "badge": "WHY CHOOSE US",
+          "heading": "Actionable Insights, Not Just Charts",
+          "subheading": "We build reporting that executives actually use, translating complex tracking data into clear business outcomes.",
+          "reasons": [
+                {
+                      "icon": "BarChart",
+                      "title": "KPI Alignment",
+                      "description": "Dashboards built around metrics that drive your business."
+                },
+                {
+                      "icon": "Target",
+                      "title": "Accurate Attribution",
+                      "description": "Implementing data-driven models to credit the right channels."
+                },
+                {
+                      "icon": "LineChart",
+                      "title": "Unified View",
+                      "description": "Bringing CRM, ad, and web data together in one place."
+                },
+                {
+                      "icon": "Focus",
+                      "title": "Executive Clarity",
+                      "description": "Cutting through the noise to highlight what truly matters."
+                },
+                {
+                      "icon": "MessageSquare",
+                      "title": "Stakeholder Buy-In",
+                      "description": "Reports designed specifically for non-technical leadership."
+                },
+                {
+                      "icon": "Trophy",
+                      "title": "ROI Focus",
+                      "description": "Connecting marketing activities directly to revenue impact."
+                }
+          ]
     },
     cta: {
       heading: 'Build Reporting Your Team Will Actually Use',

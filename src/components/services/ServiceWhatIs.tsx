@@ -1,5 +1,6 @@
+import Image from 'next/image'
 import Link from 'next/link'
-import { BarChart3, Database, Server, ShieldCheck, ArrowUpRight } from 'lucide-react'
+import { Database, Server, ShieldCheck, ArrowUpRight } from 'lucide-react'
 
 interface ServiceWhatIsProps {
     heading: string
@@ -8,9 +9,9 @@ interface ServiceWhatIsProps {
     features: Array<{ title: string; description: string }>
 }
 
-const cardIcons = [BarChart3, Server, ShieldCheck, Database]
+const cardIcons = [Server, ShieldCheck, Database, ArrowUpRight]
 
-export function ServiceWhatIs({ heading, ctaHeading, features }: ServiceWhatIsProps) {
+export function ServiceWhatIs({ heading, ctaHeading, ctaImage, features }: ServiceWhatIsProps) {
     return (
         <section className="relative bg-[#050505] text-white py-20 md:py-28 overflow-hidden">
 
@@ -61,67 +62,43 @@ export function ServiceWhatIs({ heading, ctaHeading, features }: ServiceWhatIsPr
                         })}
                     </div>
 
-                    {/* RIGHT: White CTA card */}
-                    <div className="bg-[#f9f9f9] rounded-[24px] p-7 flex flex-col justify-between gap-8 min-h-[400px]">
+                    {/* RIGHT: Image card */}
+                    <div className="bg-[#f9f9f9] rounded-[24px] overflow-hidden flex flex-col justify-between min-h-[400px]">
 
                         {/* Card heading */}
-                        <h3 className="text-slate-900 text-[20px] font-bold leading-[1.35] max-w-[220px]">
-                            {ctaHeading}
-                        </h3>
+                        <div className="px-7 pt-7">
+                            <h3 className="text-slate-900 text-[20px] font-bold leading-[1.35]">
+                                {ctaHeading}
+                            </h3>
+                        </div>
 
-                        {/* Center visual: circular hub composition */}
-                        <div className="relative flex items-center justify-center flex-1 py-2">
-                            {/* Concentric circles */}
-                            <div className="absolute w-[220px] h-[220px] rounded-full border border-slate-200/60" />
-                            <div className="absolute w-[160px] h-[160px] rounded-full border border-slate-200/80" />
-                            <div className="absolute w-[100px] h-[100px] rounded-full border border-slate-300" />
-
-                            {/* Radial spoke lines */}
-                            {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => (
-                                <div
-                                    key={deg}
-                                    className="absolute w-[110px] h-px bg-gradient-to-r from-slate-300/50 to-transparent origin-left"
-                                    style={{ transform: `rotate(${deg}deg)` }}
+                        {/* Image */}
+                        <div className="relative w-auto aspect-[3/2] mx-7 my-4 rounded-xl overflow-hidden bg-slate-100">
+                            {ctaImage ? (
+                                <Image
+                                    src={ctaImage}
+                                    alt={ctaHeading}
+                                    fill
+                                    className="object-cover object-center"
+                                    sizes="(max-width: 768px) 100vw, 380px"
                                 />
-                            ))}
-
-                            {/* Orbital platform badges */}
-                            {[
-                                { label: 'GA4',  angle: 0 },
-                                { label: 'GTM',  angle: 72 },
-                                { label: 'CAPI', angle: 144 },
-                                { label: 'AEP',  angle: 216 },
-                                { label: 'TIQ',  angle: 288 },
-                            ].map(({ label, angle }) => {
-                                const r = 105
-                                const rad = (angle * Math.PI) / 180
-                                const x = Math.cos(rad) * r
-                                const y = Math.sin(rad) * r
-                                return (
-                                    <div
-                                        key={label}
-                                        className="absolute w-9 h-9 rounded-full bg-white border border-slate-200 shadow-sm flex items-center justify-center"
-                                        style={{ transform: `translate(${x}px, ${y}px)` }}
-                                    >
-                                        <span className="text-[9px] font-bold text-slate-500 tracking-tight">{label}</span>
-                                    </div>
-                                )
-                            })}
-
-                            {/* Center logo */}
-                            <div className="relative z-10 w-14 h-14 rounded-full bg-slate-900 shadow-xl flex items-center justify-center">
-                                <BarChart3 className="w-6 h-6 text-white" strokeWidth={1.5} />
-                            </div>
+                            ) : (
+                                <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-slate-100 to-slate-200">
+                                    <span className="text-slate-400 text-xs font-medium">Image coming soon</span>
+                                </div>
+                            )}
                         </div>
 
                         {/* CTA Button */}
-                        <Link
-                            href="/analytics-audit"
-                            className="flex items-center justify-center gap-2 w-full bg-[#5B4CF6] hover:bg-[#4c3de0] text-white font-semibold py-3.5 rounded-xl transition-colors duration-200 text-sm"
-                        >
-                            Book Free Audit
-                            <ArrowUpRight className="w-4 h-4" />
-                        </Link>
+                        <div className="px-7 pb-7">
+                            <Link
+                                href="/analytics-audit"
+                                className="flex items-center justify-center gap-2 w-full bg-[#5B4CF6] hover:bg-[#4c3de0] text-white font-semibold py-3.5 rounded-xl transition-colors duration-200 text-sm"
+                            >
+                                Book Free Audit
+                                <ArrowUpRight className="w-4 h-4" />
+                            </Link>
+                        </div>
                     </div>
 
                 </div>

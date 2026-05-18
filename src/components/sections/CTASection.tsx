@@ -4,7 +4,7 @@ import { ArrowRight } from 'lucide-react';
 
 export default function CTASection() {
   return (
-    <section className="py-24 relative overflow-hidden mb-16 max-w-7xl mx-auto rounded-3xl bg-gray-900">
+    <section className="py-24 relative overflow-hidden mb-16 mx-4 lg:mx-auto max-w-7xl rounded-3xl bg-[#050505] border border-white/5 shadow-2xl">
       {/* Background Decor */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute -top-1/2 -right-1/4 w-[800px] h-[800px] rounded-full bg-gradient-to-br from-indigo-500/20 to-purple-600/20 blur-3xl" />

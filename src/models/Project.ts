@@ -67,6 +67,7 @@ export interface IProject extends Document {
     showInHomepage: boolean;
     displayOrder: number;
     relatedProjects: mongoose.Types.ObjectId[];
+    servicesUsed: string[];
     publishDate?: Date; // New
     unpublishDate?: Date; // New
 
@@ -167,6 +168,7 @@ const ProjectSchema: Schema = new Schema({
     showInHomepage: { type: Boolean, default: false },
     displayOrder: { type: Number, default: 0 },
     relatedProjects: [{ type: Schema.Types.ObjectId, ref: 'Project' }],
+    servicesUsed: [{ type: String }],
     publishDate: { type: Date },
     unpublishDate: { type: Date },
 

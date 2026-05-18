@@ -4,30 +4,64 @@ import { siteConfig } from '@/config/site'
 import { ServiceHero } from '@/components/services/ServiceHero'
 import { ServiceProblemBlock } from '@/components/services/ServiceProblemBlock'
 import { ServiceWhatIs } from '@/components/services/ServiceWhatIs'
-import { ServiceProcess } from '@/components/services/ServiceProcess'
 import { ServiceDeliverables } from '@/components/services/ServiceDeliverables'
+import { ServiceWhyChooseUs } from '@/components/services/ServiceWhyChooseUs'
+import { ServiceProcess } from '@/components/services/ServiceProcess'
+import ServiceRelatedCaseStudies from '@/components/services/ServiceRelatedCaseStudies'
 import { ServicePlatforms } from '@/components/services/ServicePlatforms'
 import { ServiceFaq } from '@/components/services/ServiceFaq'
 import { ServiceCTA } from '@/components/services/ServiceCTA'
 
-const service = servicesData['server-side-tracking']
+const SLUG = 'server-side-tracking'
+const service = servicesData[SLUG]
 
 export const metadata = generateSEO({
   title: service.meta.title,
   description: service.meta.description,
-  url: `${siteConfig.url}/services/server-side-tracking`,
+  url: `${siteConfig.url}/services/${SLUG}`,
+  keywords: [
+    'server-side tracking',
+    'server-side GTM',
+    'Meta Conversions API',
+    'sGTM setup',
+    'first-party data tracking',
+  ],
 })
 
 export default function ServerSideTrackingPage() {
   return (
-    <main>
+    <main itemScope itemType="https://schema.org/Service">
+      {/* Section 1: Hero */}
       <ServiceHero {...service.hero} badge={service.badge} />
+
+      {/* Section 2: Problem */}
       <ServiceProblemBlock {...service.problem} />
+
+      {/* Section 3: What Is */}
       <ServiceWhatIs {...service.whatIs} />
-      <ServiceProcess {...service.process} />
+
+      {/* Section 4: Benefits / Deliverables */}
       <ServiceDeliverables {...service.deliverables} />
+
+      {/* Section 5: Why Choose Us */}
+      <ServiceWhyChooseUs {...service.whyChooseUs} />
+
+      {/* Section 6: Process */}
+      <ServiceProcess {...service.process} />
+
+      {/* Section 7: Related Case Studies (hidden if none match) */}
+      <ServiceRelatedCaseStudies
+        serviceSlug={SLUG}
+        serviceTitle="Server-Side Tracking"
+      />
+
+      {/* Section 8: Platforms */}
       <ServicePlatforms {...service.platforms} />
+
+      {/* Section 9: FAQ */}
       <ServiceFaq {...service.faq} />
+
+      {/* Section 10: CTA */}
       <ServiceCTA {...service.cta} />
 
       {/* Organization Schema */}
@@ -62,6 +96,7 @@ export default function ServerSideTrackingPage() {
             '@type': 'Service',
             name: service.meta.title,
             description: service.meta.description,
+            url: `${siteConfig.url}/services/${SLUG}`,
             provider: {
               '@type': 'Organization',
               name: siteConfig.organization.name,
@@ -72,6 +107,16 @@ export default function ServerSideTrackingPage() {
               { '@type': 'Country', name: 'India' },
             ],
             serviceType: 'Server-Side Tracking Implementation',
+            hasOfferCatalog: {
+              '@type': 'OfferCatalog',
+              name: 'Deliverables',
+              itemListElement: service.deliverables.items.map((item, i) => ({
+                '@type': 'Offer',
+                position: i + 1,
+                name: item.title,
+                description: item.description,
+              })),
+            },
           }),
         }}
       />
@@ -103,24 +148,9 @@ export default function ServerSideTrackingPage() {
             '@context': 'https://schema.org',
             '@type': 'BreadcrumbList',
             itemListElement: [
-              {
-                '@type': 'ListItem',
-                position: 1,
-                name: 'Home',
-                item: siteConfig.url,
-              },
-              {
-                '@type': 'ListItem',
-                position: 2,
-                name: 'Services',
-                item: `${siteConfig.url}/services`,
-              },
-              {
-                '@type': 'ListItem',
-                position: 3,
-                name: service.meta.title,
-                item: `${siteConfig.url}/services/server-side-tracking`,
-              },
+              { '@type': 'ListItem', position: 1, name: 'Home', item: siteConfig.url },
+              { '@type': 'ListItem', position: 2, name: 'Services', item: `${siteConfig.url}/services` },
+              { '@type': 'ListItem', position: 3, name: service.meta.title, item: `${siteConfig.url}/services/${SLUG}` },
             ],
           }),
         }}

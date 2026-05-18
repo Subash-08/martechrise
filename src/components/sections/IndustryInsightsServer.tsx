@@ -29,6 +29,7 @@ export const IndustryInsightsServer = () => {
                         alt=""
                         width={130}
                         height={90}
+                        style={{ width: "auto", height: "auto" }}
                         unoptimized
                     />
                 </div>

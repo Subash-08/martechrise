@@ -62,7 +62,7 @@ export default async function BlogDetailPage({ params }: PageProps) {
   ]);
 
   const contentHtml = renderBlocksToHtml(blog.contentBlocks || []);
-  
+
   // Extract first FAQ for Featured Snippet optimization
   const firstFaqBlock = blog.contentBlocks?.find((b) => b.type === 'faq' && b.question && b.answer);
 
@@ -71,141 +71,180 @@ export default async function BlogDetailPage({ params }: PageProps) {
       <AdvancedStructuredData
         blog={blog}
       />
-      <SpeakableSchema 
+      <SpeakableSchema
         blog={{
           title: blog.title,
           slug: blog.slug,
           excerpt: blog.excerpt?.replace(/<[^>]*>/g, '') || ''
-        }} 
+        }}
       />
 
-      <main className="min-h-screen bg-white">
-        {/* Hero */}
-        <div className="bg-gray-50 border-b border-gray-100 py-12">
-          <div className="max-w-5xl mx-auto px-4">
+      <main className=" pt-16">
+        {/* Hero Section */}
+        <div className="bg-white">
+          <div className="max-w-7xl mx-auto px-4 lg:px-8 pt-10 lg:pt-16">
+            {/* Back Button */}
             <Link
               href="/blog"
-              className="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-gray-900 mb-6 transition-colors"
+              className="inline-flex items-center gap-2 text-sm font-medium text-gray-600 hover:text-gray-900 mb-4 transition-colors group"
             >
-              <ArrowLeft size={16} />
+              <ArrowLeft size={18} className="group-hover:-translate-x-1 transition-transform" />
               Back to Blog
             </Link>
 
-            <Link
-              href={`/blog?category=${blog.category?.slug}`}
-              className="inline-block text-xs font-semibold text-blue-600 bg-blue-50 hover:bg-blue-100 px-3 py-1 rounded-full mb-4 transition-colors"
-            >
-              {blog.category?.name}
-            </Link>
+            <div>
+              {/* Category Badge */}
+              {/* <Link
+                href={`/blog?category=${blog.category?.slug}`}
+                className="inline-block text-xs font-bold uppercase tracking-wider text-blue-600 hover:text-blue-700 mb-5 transition-colors border-b-2 border-blue-600 pb-1"
+              >
+                {blog.category?.name}
+              </Link> */}
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 leading-tight mb-6 blog-title">
-              {blog.title}
-            </h1>
+              {/* Title */}
+              <h1 className="text-3xl sm:text-4xl lg:text-6xl font-extrabold text-gray-900 leading-[1.1] mb-8 blog-title">
+                {blog.title}
+              </h1>
 
-            <div className="flex flex-wrap items-center gap-5 text-sm text-gray-500">
-              <span className="flex items-center gap-1.5">
-                <Calendar size={15} />
-                {blog.workflow?.publishedAt
-                  ? format(new Date(blog.workflow.publishedAt), 'MMMM d, yyyy')
-                  : 'Unknown date'}
-              </span>
-              <span className="flex items-center gap-1.5">
-                <Clock size={15} />
-                {blog.seoMetrics?.readingTime ?? 1} min read
-              </span>
-              <span className="font-medium text-gray-700">By {blog.author}</span>
+              {/* Meta Info */}
+              <div className="flex flex-wrap items-center gap-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-12 h-12 bg-gray-900 flex items-center justify-center text-white font-bold">
+                    {blog.author?.charAt(0) || 'M'}
+                  </div>
+                  <div>
+                    <p className="font-bold text-gray-900 text-sm">BY {blog.author?.toUpperCase()}</p>
+                    <p className="text-xs text-gray-500 uppercase tracking-wide">Author</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2 text-sm text-gray-600">
+                  <Calendar size={16} />
+                  <span className="font-medium">
+                    {blog.workflow?.publishedAt
+                      ? format(new Date(blog.workflow.publishedAt), 'MMM dd, yyyy')
+                      : 'Unknown'}
+                  </span>
+                </div>
+                <div className="flex items-center gap-2 text-sm text-gray-600">
+                  <Clock size={16} />
+                  <span className="font-medium">{blog.seoMetrics?.readingTime ?? 1} min</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
         {/* Featured Image */}
         {blog.featuredImage?.url && (
-          <div className="max-w-5xl mx-auto px-4 -mt-0 pt-8">
-            <div className="relative aspect-[21/9] w-full rounded-2xl overflow-hidden bg-gray-100">
-              <Image
-                src={blog.featuredImage.url}
-                alt={blog.featuredImage.alt || blog.title}
-                fill
-                className="object-cover"
-                priority
-              />
+          <div className="bg-white">
+            <div className="max-w-7xl mx-auto px-4 lg:px-8 pt-8">
+              <div className="relative aspect-[21/9] w-full overflow-hidden ">
+                <Image
+                  src={blog.featuredImage.url}
+                  alt={blog.featuredImage.alt || blog.title}
+                  fill
+                  className="object-cover"
+                  priority
+                />
+              </div>
             </div>
           </div>
         )}
 
         {/* Main Content */}
-        <div className="max-w-5xl mx-auto px-4 py-12">
-          <div className="flex gap-10">
-            {/* TOC Sidebar */}
-            {toc.length > 0 && (
-              <aside className="hidden lg:block w-64 shrink-0">
-                <TableOfContents items={toc} />
-              </aside>
-            )}
-
-            {/* Article */}
-            <article className="flex-1 min-w-0">
-              {/* Excerpt */}
-              {blog.excerpt && (
-                <p className="text-xl text-gray-500 leading-relaxed mb-8 pb-8 border-b border-gray-100 font-light blog-excerpt">
-                  {blog.excerpt.replace(/<[^>]*>/g, '')}
-                </p>
+        <div className="bg-white border-t-2 border-gray-200">
+          <div className="max-w-7xl mx-auto px-4 lg:px-8 py-12 ">
+            <div className="flex flex-col lg:flex-row gap-12">
+              {/* TOC Sidebar - Left */}
+              {toc.length > 0 && (
+                <aside className="hidden lg:block w-80 flex-shrink-0">
+                  <div className="sticky top-28">
+                    <div className="bg-gray-50 border-l-4 border-gray-900 p-6">
+                      <h3 className="text-xs font-bold text-gray-900 mb-5 uppercase tracking-widest">
+                        Table of Contents
+                      </h3>
+                      <TableOfContents items={toc} />
+                    </div>
+                  </div>
+                </aside>
               )}
 
-              {/* AI Summary */}
-              <div className="blog-summary">
-                <AISummary 
-                  blog={{
-                    title: blog.title,
-                    excerpt: blog.excerpt?.replace(/<[^>]*>/g, '') || '',
-                    keyTakeaways: blog.keyTakeaways || []
-                  }} 
-                />
-              </div>
+              {/* Article Content */}
+              <article className="flex-1 min-w-0">
+                <div className="bg-white">
+                  {/* Excerpt */}
+                  {blog.excerpt && (
+                    <div className="mb-12 pb-12 border-b-2 border-gray-200">
+                      <p className="text-2xl text-gray-700 leading-relaxed font-normal blog-excerpt">
+                        {blog.excerpt.replace(/<[^>]*>/g, '')}
+                      </p>
+                    </div>
+                  )}
 
-              {/* Featured Snippet (AEO) */}
-              {firstFaqBlock && (
-                <FeaturedSnippet
-                  question={firstFaqBlock.question || ''}
-                  answer={firstFaqBlock.answer || ''}
-                />
-              )}
+                  {/* AI Summary */}
+                  <div className="blog-summary mb-10">
+                    <AISummary
+                      blog={{
+                        title: blog.title,
+                        excerpt: blog.excerpt?.replace(/<[^>]*>/g, '') || '',
+                        keyTakeaways: blog.keyTakeaways || []
+                      }}
+                    />
+                  </div>
 
-              <BlogContent html={contentHtml} />
+                  {/* Featured Snippet (AEO) */}
+                  {firstFaqBlock && (
+                    <div className="mb-10">
+                      <FeaturedSnippet
+                        question={firstFaqBlock.question || ''}
+                        answer={firstFaqBlock.answer || ''}
+                      />
+                    </div>
+                  )}
 
-              {/* Tags */}
-              {blog.tags?.length > 0 && (
-                <div className="flex flex-wrap items-center gap-2 mt-10 pt-8 border-t border-gray-100">
-                  <span className="text-sm font-medium text-gray-500 mr-1">Tags:</span>
-                  {blog.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-3 py-1 bg-gray-100 text-gray-600 text-xs font-medium rounded-full hover:bg-gray-200 transition-colors"
-                    >
-                      {tag}
-                    </span>
-                  ))}
+                  {/* Main Content */}
+                  <BlogContent html={contentHtml} />
+
+                  {/* Tags */}
+                  {blog.tags?.length > 0 && (
+                    <div className="mt-16 pt-10 border-t-2 border-gray-200">
+                      <h4 className="text-xs font-bold text-gray-900 mb-4 uppercase tracking-widest">Tagged</h4>
+                      <div className="flex flex-wrap gap-3">
+                        {blog.tags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="px-4 py-2 bg-gray-100 text-gray-900 text-sm font-semibold border border-gray-300 hover:bg-gray-900 hover:text-white transition-colors cursor-pointer"
+                          >
+                            #{tag}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Share Buttons */}
+                  <div className="mt-12 pt-10 border-t-2 border-gray-200">
+                    <h4 className="text-xs font-bold text-gray-900 mb-4 uppercase tracking-widest">Share Article</h4>
+                    <ShareButtons url={`/blog/${blog.slug}`} title={blog.title} />
+                  </div>
                 </div>
-              )}
 
-              {/* Share */}
-              <div className="mt-8 pt-6 border-t border-gray-100">
-                <ShareButtons url={`/blog/${blog.slug}`} title={blog.title} />
-              </div>
-            </article>
-          </div>
+                {/* Related Posts */}
+                {relatedBlogs.length > 0 && (
+                  <div className="mt-16">
+                    <RelatedPosts blogs={relatedBlogs} />
+                  </div>
+                )}
 
-          {/* Related Posts */}
-          {relatedBlogs.length > 0 && (
-            <RelatedPosts blogs={relatedBlogs} />
-          )}
-
-          {/* Newsletter CTA */}
-          <div className="mt-16">
-            <NewsletterSignup
-              variant="hero"
-              source={`blog-post-${blog.slug}`}
-            />
+                {/* Newsletter CTA */}
+                <div className="mt-16">
+                  <NewsletterSignup
+                    variant="hero"
+                    source={`blog-post-${blog.slug}`}
+                  />
+                </div>
+              </article>
+            </div>
           </div>
         </div>
       </main>

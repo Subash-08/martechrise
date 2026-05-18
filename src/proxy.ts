@@ -1,7 +1,7 @@
 import { auth } from "@/lib/auth";
 import { NextResponse } from "next/server";
 
-export default auth(function middleware(req) {
+export default auth(function proxy(req) {
     const token = req.auth;
     const isAuth = !!token;
     const isAuthPage = req.nextUrl.pathname.startsWith("/admin/login");
